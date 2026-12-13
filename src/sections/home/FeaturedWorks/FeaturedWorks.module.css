@@ -1,0 +1,226 @@
+/* Featured works — Figma 132:16995 (desktop 1440) / 465:37953 (mobile "Selected works") */
+.section {
+  position: relative;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  padding-top: 120px;
+  padding-bottom: 160px;
+}
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  margin: 0 auto;
+}
+.header > :first-child {
+  margin-top: 42px;
+}
+.title {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.body {
+  position: relative;
+  display: grid;
+  /* text column x58–558; image column x529–1344 (active 815 wide, inactive 0.96 ≈ Figma 776) */
+  grid-template-columns: minmax(0, 471fr) minmax(0, 815fr);
+  column-gap: 0;
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  margin: 0 auto;
+  margin-top: 120px;
+  /* right column ends at x1344 in Figma (38px short of the content edge) */
+  padding-right: calc(var(--page-x) + 38px);
+}
+
+/* soft grey halo behind the active image */
+.body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 30% at 66% 55%, rgba(219, 219, 219, 0.55), rgba(219, 219, 219, 0));
+}
+
+.left {
+  /* Pinned as tall as one image, centred in the viewport, so the text's bottom lines up with the
+     image in the middle band. It starts level with the first image and ends level with the last one,
+     so the two columns finish bottom-aligned. --fw-h is the image height, measured in JS. */
+  position: sticky;
+  top: calc(50svh - var(--fw-h, 504px) / 2);
+  align-self: start;
+  height: var(--fw-h, 504px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.textStack {
+  display: grid;
+}
+.text {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 420px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke);
+  -webkit-backdrop-filter: var(--glass-blur-small);
+  backdrop-filter: var(--glass-blur-small);
+  color: var(--color-text-primary);
+}
+.projectTitle {
+  font: 500 40px/0.92 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.desc {
+  margin-top: 8px; /* title → description gap is 24 in Figma (group gap 16 + 8) */
+  color: var(--color-text-muted);
+}
+.facts {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin: 0;
+}
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.facts dd {
+  margin: 0;
+}
+.factValue {
+  font: 400 20px/1.25 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.images {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.item {
+  position: relative;
+}
+.figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 815 / 504;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #1a1a1a;
+  transform-origin: 100% 50%;
+  will-change: transform, filter, opacity;
+  cursor: none;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mobileText {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .figure {
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: 32px;
+    padding-right: var(--page-x);
+  }
+  .projectTitle {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .header {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .header > :first-child {
+    margin-top: 0;
+  }
+  .title {
+    text-align: left;
+    font: 400 40px/1.025 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .body {
+    display: block;
+    margin-top: 32px;
+    padding-right: var(--page-x);
+  }
+  .body::before,
+  .left {
+    display: none;
+  }
+  .images {
+    padding: 0;
+    gap: 32px;
+  }
+  .figure {
+    aspect-ratio: 350 / 240;
+    border-radius: 12px;
+  }
+  .mobileText {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .mobileText > p:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mobileText .tag {
+    height: 24px;
+    padding: 0 10px;
+    background: var(--color-bg-chip);
+    box-shadow: none;
+    font: 400 12px/1.35 var(--font-body);
+  }
+  .mobileTitle {
+    font: 400 24px/1.17 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .facts {
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .facts > div {
+    gap: 4px;
+  }
+  .factValueSm {
+    font-size: 14px;
+    line-height: 1;
+  }
+}

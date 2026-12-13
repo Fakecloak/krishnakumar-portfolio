@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  Draws the Open Graph images (1200×630) and the PNG icons with the site's fonts, then saves them
+  into public/ through the dev server. Run `npm run dev`, open http://localhost:3000/scripts/social.html
+  and press "Save all". public/favicon.svg is a hand-written file.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Social images</title>
+  <style>
+    @font-face { font-family: G; font-weight: 100 900; src: url(/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2) format('woff2'); }
+    @font-face { font-family: I; font-weight: 100 900; src: url(/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2'); }
+    body { margin: 24px; background: #222; color: #fff; font: 14px system-ui; display: grid; gap: 16px; justify-items: start; }
+    canvas { max-width: 600px; height: auto; outline: 1px solid #444; }
+    canvas.icon { width: auto; }
+  </style>
+</head>
+<body>
+  <button id="save">Save all</button>
+  <p id="status"></p>
+  <div id="out" style="display:grid;gap:16px"></div>
+  <script type="module">
+    const OG = [
+      { file: 'home', eyebrow: 'Web & product designer', title: 'Designing clear websites and products for complex work', sub: 'Web & product designer at Lil Big Things, based in India.' },
+      { file: 'lil-big-things', eyebrow: 'Case study', title: 'Lil Big Things', sub: 'Making work progress clear for teams and customers.', image: '/images/case-studies/lil-big-things/hero-2160.webp' },
+      { file: 'pixelwhisk', eyebrow: 'Case study', title: 'PixelWhisk', sub: 'A clearer way to manage website development requests.', image: '/images/case-studies/pixelwhisk/hero-pixelwhisk-video-still-2160.webp' },
+    ]
+    await Promise.all(['500 80px G', '400 26px I', '500 20px I', '600 20px I'].map((f) => document.fonts.load(f)))
+
+    const canvas = (w, h, cls = '') => {
+      const c = document.createElement('canvas')
+      c.width = w
+      c.height = h
+      c.className = cls
+      document.getElementById('out').append(c)
+      return c
+    }
+    const wrap = (ctx, text, max) => {
+      const lines = []
+      let line = ''
+      for (const word of text.split(' ')) {
+        const next = line ? line + ' ' + word : word
+        if (ctx.measureText(next).width > max && line) {
+          lines.push(line)
+          line = word
+        } else line = next
+      }
+      return [...lines, line]
+    }
+    const ring = (ctx, cx, cy, d, stroke, fontPx, fill) => {
+      ctx.beginPath()
+      ctx.arc(cx, cy, d / 2 - stroke / 2, 0, Math.PI * 2)
+      if (fill) {
+        ctx.fillStyle = fill
+        ctx.fill()
+      }
+      ctx.lineWidth = stroke
+      ctx.strokeStyle = '#fff'
+      ctx.stroke()
+      ctx.fillStyle = '#fff'
+      ctx.font = `600 ${fontPx}px I`
+      ctx.letterSpacing = `${-fontPx * 0.02}px`
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText('Kk.', cx, cy + fontPx * 0.04)
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'alphabetic'
+    }
+    const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src })
+
+    const jobs = []
+    for (const o of OG) {
+      const c = canvas(1200, 630)
+      const ctx = c.getContext('2d')
+      ctx.fillStyle = '#000'
+      ctx.fillRect(0, 0, 1200, 630)
+      if (o.image) {
+        const img = await loadImg(o.image)
+        const k = Math.max(1200 / img.width, 630 / img.height)
+        const w = img.width * k, h = img.height * k
+        ctx.drawImage(img, (1200 - w) / 2, (630 - h) * 0.56, w, h)
+        const g = ctx.createLinearGradient(0, 0, 1200, 0)
+        g.addColorStop(0, 'rgba(0,0,0,1)')
+        g.addColorStop(0.42, 'rgba(0,0,0,.88)')
+        g.addColorStop(1, 'rgba(0,0,0,.25)')
+        ctx.fillStyle = g
+        ctx.fillRect(0, 0, 1200, 630)
+      }
+      // top row: logo, name, eyebrow
+      ring(ctx, 64 + 28, 64 + 28, 56, 2.5, 18)
+      ctx.font = '500 22px I'
+      ctx.letterSpacing = '0px'
+      ctx.fillStyle = '#fff'
+      ctx.fillText('Krishnakumar K', 138, 100)
+      const nameW = ctx.measureText('Krishnakumar K').width
+      ctx.fillStyle = '#a3a3a3'
+      ctx.font = '500 20px I'
+      ctx.fillText('·  ' + o.eyebrow, 138 + nameW + 14, 99)
+      // title + sub, bottom aligned
+      const size = o.image ? 84 : 76
+      ctx.font = `500 ${size}px G`
+      ctx.letterSpacing = `${-size * 0.035}px`
+      const titleLines = wrap(ctx, o.title, o.image ? 640 : 960)
+      ctx.font = '400 26px I'
+      ctx.letterSpacing = '0px'
+      const subLines = wrap(ctx, o.sub, o.image ? 560 : 760)
+      const lh = size * 0.98, slh = 35
+      let y = 630 - 64 - subLines.length * slh - 24 - titleLines.length * lh
+      ctx.fillStyle = '#fff'
+      ctx.font = `500 ${size}px G`
+      ctx.letterSpacing = `${-size * 0.035}px`
+      for (const l of titleLines) {
+        y += lh
+        ctx.fillText(l, 62, y - size * 0.2)
+      }
+      y += 24
+      ctx.fillStyle = '#a3a3a3'
+      ctx.font = '400 26px I'
+      ctx.letterSpacing = '0px'
+      for (const l of subLines) {
+        y += slh
+        ctx.fillText(l, 64, y - 9)
+      }
+      jobs.push([`public/og/${o.file}.png`, c])
+    }
+
+    // favicon-32: filled black disc, white ring (drawn at 8× then downsampled)
+    {
+      const big = document.createElement('canvas')
+      big.width = big.height = 256
+      ring(big.getContext('2d'), 128, 128, 256, 18, 102, '#000')
+      const c = canvas(32, 32, 'icon')
+      const ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(big, 0, 0, 32, 32)
+      jobs.push(['public/favicon-32.png', c])
+    }
+    // apple-touch-icon: the 44px logo centred on black (iOS rounds the corners itself)
+    {
+      const big = document.createElement('canvas')
+      big.width = big.height = 360
+      const b = big.getContext('2d')
+      b.fillStyle = '#000'
+      b.fillRect(0, 0, 360, 360)
+      ring(b, 180, 180, 224, 11, 72)
+      const c = canvas(180, 180, 'icon')
+      const ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(big, 0, 0, 180, 180)
+      jobs.push(['public/apple-touch-icon.png', c])
+    }
+
+    const status = document.getElementById('status')
+    async function saveAll() {
+      for (const [file, c] of jobs) {
+        const blob = await new Promise((r) => c.toBlob(r, 'image/png'))
+        const res = await fetch('/__social?file=' + encodeURIComponent(file), { method: 'POST', body: blob })
+        if (!res.ok) throw new Error(file + ': ' + res.status)
+      }
+      status.textContent = 'Saved ' + jobs.length + ' files'
+      return jobs.length
+    }
+    document.getElementById('save').onclick = () => saveAll().catch((e) => (status.textContent = String(e)))
+    window.saveAll = saveAll
+    status.textContent = 'Ready'
+  </script>
+</body>
+</html>

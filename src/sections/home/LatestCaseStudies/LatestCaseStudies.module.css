@@ -1,0 +1,161 @@
+.section {
+  position: relative;
+  padding: 120px 0 160px;
+  color: var(--color-text-primary);
+  background: radial-gradient(720px 546px at 50% 62%, rgba(219, 219, 219, 1), rgba(219, 219, 219, 0)), var(--color-bg-page);
+  overflow: hidden;
+}
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  margin: 0 auto;
+}
+.header > :first-child {
+  position: absolute;
+  left: var(--page-x);
+}
+.title {
+  margin: 0 auto;
+  text-align: center;
+}
+.stack {
+  position: relative;
+  display: grid;
+  width: min(960px, calc(100vw - 2 * var(--page-x)));
+  margin: 84px auto 0;
+}
+.item {
+  grid-area: 1 / 1;
+  will-change: transform;
+}
+.item:first-child {
+  transform: scale(0.95);
+}
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 960 / 600;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: none;
+}
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .card {
+    cursor: pointer;
+  }
+}
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.img {
+  width: 100%;
+  height: 116%;
+  margin-top: -8%;
+  object-fit: cover;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #0000000d, #00000073);
+}
+.logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(20px, 3.75vw, 36px);
+}
+.meta {
+  display: none;
+}
+
+/* Without pinning (reduced motion / no-JS) the cards simply stack */
+@media (prefers-reduced-motion: reduce) {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .item:first-child {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  /* mobile cards carry their own "Read case study" link below the image */
+  .cardPill {
+    display: none;
+  }
+  .section {
+    padding: 48px 0 64px;
+    background: var(--color-bg-page);
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-inline: var(--page-x);
+  }
+  .header > :first-child {
+    position: static;
+  }
+  .title {
+    margin: 0;
+    text-align: left;
+    font: 400 40px/1.025 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .item:first-child {
+    transform: none;
+  }
+  .card {
+    aspect-ratio: 350 / 240;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .img {
+    height: 100%;
+    margin: 0;
+  }
+  .logo {
+    font-size: 18px;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .cardTitle {
+    font: 400 24px/1.17 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+.readLink {
+  /* mobile: a pill, like the other touch buttons */
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+  transition: opacity var(--dur-fast) ease;
+}
+.readLink:hover {
+  opacity: 0.86;
+}

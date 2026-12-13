@@ -1,0 +1,44 @@
+/* View Pill (461:30378), dark glass variant as used over project images */
+.pill {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke);
+  -webkit-backdrop-filter: var(--glass-blur-small);
+  backdrop-filter: var(--glass-blur-small);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+.circle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+.static {
+  position: absolute;
+  left: auto;
+  top: auto;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: none;
+}
+/* touch, and every tablet / mobile width: there's no hover state to lean on there */
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .static {
+    display: inline-flex;
+  }
+}

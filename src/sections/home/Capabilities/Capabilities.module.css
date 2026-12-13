@@ -1,0 +1,123 @@
+.section {
+  position: relative;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(432px 287px at 85% 30%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0)),
+    radial-gradient(720px 410px at 25% 35%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0)),
+    #0a0a0a;
+}
+.inner {
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  margin: 0 auto;
+  padding-top: 34px;
+  padding-bottom: 111px; /* last line ends at 708 in the 820 frame */
+}
+.listWrap {
+  position: relative;
+  margin-top: 72px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: start;
+  width: max-content;
+  max-width: 100%;
+  outline-offset: 6px;
+  cursor: default;
+}
+.num {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease;
+}
+.title {
+  font: 500 96px/0.92 var(--font-display);
+  letter-spacing: -0.05em;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+.active .title {
+  opacity: 1;
+}
+.active .num {
+  color: var(--color-text-primary);
+}
+.inlineDesc {
+  display: none;
+}
+.card {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  width: 324px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transform: translateY(9px);
+  pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: clamp(48px, 7vw, 96px);
+  }
+}
+
+/* Touch / mobile: descriptions inline, no hover card */
+@media (max-width: 767px), (hover: none) {
+  .card {
+    display: none;
+  }
+  .title {
+    opacity: 1;
+    white-space: normal;
+  }
+  .num {
+    color: var(--color-text-muted);
+  }
+  .inlineDesc {
+    display: block;
+    grid-column: 2;
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    max-width: 420px;
+  }
+}
+@media (max-width: 767px) {
+  .inner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .listWrap {
+    margin-top: 28px;
+  }
+  .list {
+    gap: 28px;
+  }
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: auto;
+  }
+  .num {
+    margin: 0;
+  }
+  .title {
+    font: 400 30px/1.1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .inlineDesc {
+    margin: 0;
+  }
+}

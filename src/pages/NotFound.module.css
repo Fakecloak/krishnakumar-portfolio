@@ -1,0 +1,56 @@
+/* 404 — desktop 462:31785 (1440×900), mobile 467:39203 (390×844). Content sits at the bottom of the viewport. */
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding-top: 140px;
+  padding-bottom: 134px; /* "404" at y260 in a 900-tall frame */
+  background: #0a0a0a;
+  color: #fff;
+}
+.content {
+  box-sizing: content-box;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+.code {
+  margin: 0;
+  font: 500 280px/0.92 var(--font-display);
+  letter-spacing: -0.05em; /* -14px at 280 */
+}
+.title {
+  margin: 82px 0 0; /* top 600 */
+}
+.body {
+  margin: 23px 0 0; /* top 672 */
+  max-width: 640px;
+}
+.cta {
+  margin-top: 35px; /* top 730 */
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: 112px;
+    padding-bottom: 40px;
+    background: #000;
+  }
+  .code {
+    font-size: 140px; /* 129 line box */
+  }
+  .title {
+    margin-top: 0;
+    font-size: 28px;
+    line-height: 31px;
+    letter-spacing: 0; /* 300 wide in the file */
+  }
+  .body {
+    margin-top: 12px;
+    line-height: 23px;
+  }
+  .cta {
+    margin-top: 24px;
+  }
+}

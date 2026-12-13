@@ -1,0 +1,5 @@
+<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kk.">
+  <!-- Figma node 442:56513 "Logo": 44x44 circle, 2px inside border in text/primary, label "Kk." (Portfolio V2/Label: Inter Medium 14, line-height 1, letter-spacing -0.5%). Colour follows currentColor. Text is live text in Figma, not outlined. -->
+  <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="2"/>
+  <text x="22" y="22" fill="currentColor" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="14" letter-spacing="-0.07" text-anchor="middle" dominant-baseline="central">Kk.</text>
+</svg>

@@ -1,0 +1,148 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+dl,
+dd,
+blockquote {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+::selection {
+  background: var(--color-text-primary);
+  color: var(--color-bg-page);
+}
+
+/* Focus ring — Pill Button State=Focus: 2px gap then 2px accent/focus. Appears instantly. */
+:focus-visible {
+  outline: 2px solid var(--color-accent-focus);
+  outline-offset: 3px;
+}
+:where(button, a, [role='button']):focus-visible {
+  outline: none;
+  /* !important: logo, pills and glass cards draw their strokes with box-shadow, which would otherwise hide the ring */
+  box-shadow: var(--focus-ring) !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+  font: 500 14px/1 var(--font-body);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.page-x {
+  padding-inline: var(--page-x);
+}
+
+/* SplitText masks (M1) keep descenders visible */
+/* Room for descenders inside the clipping mask; the mask's own negative margin keeps layout height unchanged. */
+.m1-line {
+  padding-bottom: 0.08em;
+  /* lines are fixed at split time; autoSplit re-splits on resize */
+  white-space: nowrap;
+}
+.m1-line-mask {
+  margin-bottom: -0.08em;
+}
+.m1-line,
+.m2-line {
+  will-change: transform, opacity;
+}
+
+/* Hide intro targets before the first paint on a first visit so there is no flash */
+html.js.first-visit [data-intro] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile homepage order: Latest case studies before Selected works (Figma 465:36723) */
+
+/* "Kk." logo drawn by CSS so it isn't text: the link's spoken name is "Krishnakumar K — homepage" (WCAG 2.5.3) */
+.logo-mark::before {
+  content: 'Kk.';
+  content: 'Kk.' / '';
+}

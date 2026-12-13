@@ -1,0 +1,21 @@
+.root {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+.cell {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+}
+.ch {
+  display: inline-block;
+  line-height: 1;
+}
+.old {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-100%);
+}

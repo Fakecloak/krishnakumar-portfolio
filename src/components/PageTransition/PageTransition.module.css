@@ -1,0 +1,9 @@
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-transition);
+  background: var(--color-bg-inverse);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}

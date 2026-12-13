@@ -1,0 +1,184 @@
+/* ---------- visual panel (case-study chapters), scales from its 848 design width ---------- */
+.panelWrap {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+}
+.panel {
+  display: block;
+  padding: calc(var(--pt) * 100cqi / 848) calc(var(--px) * 100cqi / 848) calc(var(--pb) * 100cqi / 848);
+  border-radius: max(12px, calc(2400cqi / 848));
+  background: var(--grey-900);
+  overflow: hidden;
+}
+.panelImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(600cqi / 848);
+}
+.crop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: calc(600cqi / 848);
+}
+.cropImg {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.figure {
+  margin: 0;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: var(--radius-panel);
+  cursor: zoom-in;
+  text-align: left;
+}
+.thumb:focus-visible {
+  outline-offset: 4px;
+}
+.tap {
+  display: none;
+}
+
+/* ---------- full-screen view (I11, 463:41352) ---------- */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-zoom);
+  color: #fff;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.dragging {
+  cursor: grabbing;
+}
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 848px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 84px;
+  padding: 0 58px;
+  background: linear-gradient(#0a0a0a 70%, rgba(10, 10, 10, 0));
+}
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 28px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--grey-800);
+  color: #fff;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.chip:hover:not(:disabled) {
+  background: #fff;
+  color: #000;
+}
+.chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pct {
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+}
+.close {
+  padding: 7px 10px 7px 14px;
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2;
+  translate: -50% 0;
+  margin: 0;
+  color: var(--grey-400);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .thumb {
+    border-radius: 12px;
+  }
+  .tap {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-text-muted);
+  }
+  .bar {
+    height: 64px;
+    padding: 0 16px 0 20px;
+    gap: 12px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .chip {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+  }
+  .pct {
+    min-width: 56px;
+  }
+  .close {
+    width: 34px;
+    padding: 0;
+  }
+  .closeText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .hint {
+    bottom: 20px;
+  }
+}

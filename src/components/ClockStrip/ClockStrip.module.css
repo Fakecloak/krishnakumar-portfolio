@@ -1,0 +1,23 @@
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.social {
+  display: block;
+}
+.u {
+  text-decoration: underline;
+  text-underline-position: from-font;
+  transition: color var(--dur-fast) ease;
+}
+.u:hover {
+  color: var(--color-text-muted);
+}
+.place {
+  display: flex;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}

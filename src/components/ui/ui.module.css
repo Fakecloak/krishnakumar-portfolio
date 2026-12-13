@@ -1,0 +1,180 @@
+/* Pill Button */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+  white-space: nowrap;
+  transition: opacity var(--dur-fast) ease;
+}
+.pill:hover {
+  opacity: 0.86;
+}
+.pillLarge {
+  width: 100%;
+  height: 48px;
+  padding: 0 24px;
+}
+
+/* Outline Arrow Pill */
+.oap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-primary);
+  border-radius: var(--radius-pill);
+}
+.oapLabel {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-expo-out), color var(--dur-fast) var(--ease-expo-out);
+}
+.oapCircle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+  overflow: hidden;
+}
+.arrow {
+  transition: transform var(--dur-fast) var(--ease-expo-out);
+}
+.oap:hover .oapLabel,
+.oap:focus-visible .oapLabel {
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+}
+.oap:hover .arrow,
+.oap:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+/* Section Label */
+.sectionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke);
+  -webkit-backdrop-filter: var(--glass-blur-small);
+  backdrop-filter: var(--glass-blur-small);
+  color: var(--color-text-primary);
+  width: max-content;
+}
+.chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-bg-chip);
+}
+
+/* "/ " slash link (I12) */
+.slash {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  color: inherit;
+  text-align: left;
+}
+.slashPrefix {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s var(--ease-expo-out), transform 0.3s var(--ease-expo-out);
+}
+.slashLabel {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-expo-out);
+}
+.slash:hover .slashPrefix,
+.slash:focus-visible .slashPrefix {
+  opacity: 1;
+  transform: none;
+}
+.slash:hover .slashLabel,
+.slash:focus-visible .slashLabel {
+  transform: translateX(var(--slash-w, 0.75em));
+}
+/* current page / section: the hover state, held */
+.slashCurrent .slashPrefix {
+  opacity: 1;
+  transform: none;
+}
+.slashCurrent .slashLabel {
+  transform: translateX(var(--slash-w, 0.75em));
+}
+
+/* Underline link */
+.underline {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s var(--ease-expo-out);
+}
+.underline:hover,
+.underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Arrow link */
+.arrowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.arrowLink:hover .arrow,
+.arrowLink:focus-visible .arrow {
+  transform: translateX(3px);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.badge_inverse {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-button);
+}
+.badge_outline {
+  box-shadow: inset 0 0 0 1px var(--color-line-hairline);
+  color: var(--color-text-primary);
+}
+.badge_chip {
+  background: var(--color-bg-chip);
+  color: var(--color-text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slashPrefix,
+  .slashLabel,
+  .arrow,
+  .oapLabel,
+  .underline {
+    transition-duration: 0.2s;
+  }
+}

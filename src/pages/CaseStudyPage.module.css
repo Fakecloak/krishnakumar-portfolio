@@ -1,0 +1,419 @@
+/* Case study (187:19830 / 187:25750 at 1440; mobile 468:38823 / 468:43224 at 390). Dark page. */
+.page {
+  padding-top: 178px;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+.layout,
+.next {
+  box-sizing: content-box;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 848px);
+  justify-content: space-between;
+  align-items: start;
+  column-gap: 48px;
+}
+.line {
+  display: block;
+  height: 1px;
+  background: var(--color-line-hairline);
+}
+
+/* ---------- sidebar (pinned, I10) ---------- */
+.sidebar {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* short laptop screens: keep every chapter reachable while pinned */
+  max-height: calc(100svh - 144px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.intro p,
+.title {
+  margin: 0;
+}
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.factList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fact dd {
+  margin: 0;
+}
+.contribution {
+  gap: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-chip);
+  background: var(--color-bg-chip);
+  white-space: nowrap;
+}
+.chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+}
+.chapters ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chapterLink {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--color-text-muted);
+  line-height: 20px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.chapterLink > span {
+  line-height: 20px;
+}
+.chapterNum {
+  flex: none;
+  width: 20px;
+}
+.chapterLink:hover,
+.chapterActive {
+  color: var(--color-text-primary);
+}
+
+/* ---------- story ---------- */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  min-width: 0;
+}
+.hero {
+  margin: 0;
+  aspect-ratio: 848 / 570;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+.heroVideo {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.heroImg {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  scroll-margin-top: 120px;
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.heading p,
+.chapterTitle,
+.subtitle {
+  margin: 0;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+.body p {
+  margin: 0;
+}
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.creditsTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+.creditsBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 640px;
+}
+.creditsBody p {
+  margin: 0;
+}
+.creditLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.creditArrow {
+  transition: transform var(--dur-fast) var(--ease-expo-out);
+}
+.creditLink:hover .creditArrow,
+.creditLink:focus-visible .creditArrow {
+  transform: translateX(3px);
+}
+
+/* ---------- next case study (187:24090 / 187:30175) ---------- */
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 160px;
+  padding-bottom: 120px;
+}
+.nextRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.nextText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.nextText p,
+.nextTitle {
+  margin: 0;
+}
+.nextTitle {
+  white-space: nowrap;
+}
+.nextPill {
+  flex: none;
+}
+.nextImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 1324 / 560;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+.nextImg {
+  position: absolute;
+  left: 0;
+  top: -8%;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  object-position: 50% 56%;
+  transition: filter 0.6s var(--ease-expo-out);
+}
+
+/* ---------- laptop / tablet ---------- */
+@media (max-width: 1199px) {
+  .layout {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    column-gap: 40px;
+  }
+  .chapterLink {
+    white-space: normal;
+  }
+  .nextTitle {
+    white-space: normal;
+  }
+}
+
+/* ---------- tablet: stack like mobile, desktop type ---------- */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .page {
+    padding-top: 140px;
+  }
+  .layout {
+    display: block;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .chapters {
+    display: none;
+  }
+  .story {
+    margin-top: 48px;
+    gap: 80px;
+  }
+}
+
+/* ---------- mobile (468:38823) ---------- */
+@media (max-width: 767px) {
+  .page {
+    padding-top: 112px;
+  }
+  .layout {
+    display: block;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    gap: 28px;
+  }
+  .intro {
+    gap: 10px;
+  }
+  .title {
+    font-size: 42px;
+    line-height: 45px;
+  }
+  .summary {
+    line-height: 23px;
+  }
+  .chip {
+    border-radius: var(--radius-pill);
+    line-height: 16px;
+  }
+  .chapters {
+    display: none;
+  }
+  .story {
+    gap: 48px;
+    margin-top: 28px;
+  }
+  .hero {
+    aspect-ratio: 350 / 235;
+    border-radius: 12px;
+  }
+  .chapter {
+    gap: 0;
+    scroll-margin-top: 80px;
+  }
+  .heading {
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .chapterTitle {
+    font-size: 26px;
+    line-height: 29px;
+    letter-spacing: 0; /* the file's mobile titles wrap only at normal tracking */
+  }
+  .subtitle {
+    font-size: 17px; /* 18 wraps "Turning a Notion document into a product plan"; the file keeps it on one line */
+    line-height: 23px;
+  }
+  /* 468:38823: body 15/22 (only 15px reproduces the file's line breaks), 14 after it, +10 before a visual */
+  .body {
+    gap: 14px;
+    margin-top: 20px;
+    margin-bottom: 14px;
+  }
+  .body p {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: -0.005em;
+  }
+  .chapter figure {
+    margin-top: 10px;
+  }
+  .credits {
+    gap: 0;
+  }
+  .creditsTitle {
+    margin-top: 24px;
+    line-height: 28px;
+  }
+  .creditsBody {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .creditsBody p {
+    font-size: 15px; /* 4 lines × 20, as in the file */
+    line-height: 20px;
+  }
+  .creditLink {
+    padding: 0;
+    line-height: 20px;
+  }
+  .next {
+    gap: 16px;
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+  .nextRow {
+    display: contents;
+  }
+  .nextText {
+    order: 1;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .nextTitle {
+    font-size: 44px;
+    line-height: 49px;
+  }
+  .nextImage {
+    order: 2;
+    aspect-ratio: 350 / 220;
+    border-radius: 12px;
+  }
+  .nextImg {
+    top: 0;
+    height: 100%;
+  }
+  .nextPill {
+    order: 3;
+    align-self: flex-start;
+  }
+}
+
+/* breadcrumb: "Work" goes back to the case studies on the homepage */
+.crumbLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
+}
+.crumbLink:hover,
+.crumbLink:focus-visible {
+  color: var(--color-text-primary);
+  text-decoration-color: currentColor;
+}

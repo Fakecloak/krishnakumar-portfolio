@@ -1,0 +1,353 @@
+/* Hero — desktop 132:16386 (1440×900), mobile 465:36724 (390×844) */
+.hero {
+  --sw: clamp(280px, min(30.97vw, calc(100svh - 454px)), 600px); /* small slide width: 446 at 1440×900 */
+  --gap: calc(var(--sw) * 0.04); /* 17.84 */
+  position: relative;
+  height: 100svh;
+  min-height: 720px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(120% 90% at 20% 10%, #1a1a1a 0%, #0a0a0a 70%);
+  color: var(--color-text-primary);
+  /* the cards run to the bottom edge and are cut off there (owner's call: no band under them) */
+  padding-bottom: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 228px;
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  width: 100%;
+  margin: 0 auto;
+}
+.heading {
+  white-space: nowrap;
+  will-change: transform;
+}
+.headBr {
+  display: inline;
+}
+.side {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  width: 320px;
+  flex: none;
+  font: 500 14px/1.35 var(--font-body);
+  letter-spacing: -0.005em;
+}
+.intro {
+  margin-top: 4px;
+}
+.index {
+  text-align: right;
+}
+
+/* ---------- slide strip ---------- */
+.stripWrap {
+  position: relative;
+  will-change: filter, opacity;
+}
+.viewport {
+  overflow: hidden;
+}
+/* The strip is pushed down by the enlarged card's corner radius and clipped, so the cards' bottom
+   corners are cut off and the row ends in a straight edge (as in the file) */
+.track {
+  translate: 0 var(--crop);
+}
+.hero {
+  --crop: calc(var(--sw) * 0.09);
+}
+.track {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  width: max-content;
+  padding-left: var(--page-x);
+}
+.looping .track {
+  /* first slide starts off-canvas like the design (x −298 at 1440) */
+  margin-left: calc(var(--sw) * -0.668 - var(--page-x));
+}
+.scrollable {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--page-x);
+  scrollbar-width: none;
+}
+.scrollable::-webkit-scrollbar {
+  display: none;
+}
+.scrollable .track {
+  /* enough trailing room for the last card to snap to the left edge like the others */
+  padding-right: max(var(--page-x), calc(100vw - var(--sw) - var(--page-x)));
+}
+
+.slide {
+  position: relative;
+  flex: none;
+  width: var(--sw);
+  height: calc(var(--sw) * 0.825);
+  border-radius: calc(var(--sw) * 0.06); /* 26.76 */
+  overflow: hidden;
+  background: linear-gradient(140.48deg, #333 14.286%, #212121 85.714%);
+  scroll-snap-align: start;
+  isolation: isolate;
+  cursor: pointer;
+  transition: filter 0.4s var(--ease-expo-out);
+}
+.slide.dim {
+  /* filter, not opacity: the intro leaves an inline opacity on every slide */
+  filter: opacity(0.5);
+}
+.slide.big {
+  width: calc(var(--sw) * 1.5); /* 669 */
+  height: var(--sw); /* 446 */
+  border-radius: calc(var(--sw) * 0.09);
+}
+.media {
+  position: absolute;
+  inset: 0;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-expo-out);
+}
+.caption {
+  position: absolute;
+  left: 5.6%;
+  right: 40%;
+  bottom: calc(var(--crop) + 16%); /* 72px above the visible bottom edge at 1440, as in the file */
+  pointer-events: none;
+}
+.title {
+  text-wrap: balance;
+  font: 400 24.65px/1.25 var(--font-display);
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.title {
+  visibility: hidden;
+  opacity: 0;
+}
+/* opacity, not visibility: the button must stay focusable so keyboard users can reach every project */
+.view {
+  opacity: 0;
+  pointer-events: none;
+}
+.view {
+  position: absolute;
+  right: 4%;
+  bottom: calc(var(--crop) + 4%); /* clear of the cropped edge */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke);
+  -webkit-backdrop-filter: var(--glass-blur-small);
+  backdrop-filter: var(--glass-blur-small);
+  color: #fff;
+  font: 500 14px/1 var(--font-body);
+  white-space: nowrap;
+  z-index: 2;
+}
+.viewCircle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  transition: transform var(--dur-fast) var(--ease-expo-out);
+}
+.view:hover .viewCircle {
+  transform: translateX(4px);
+}
+.big .shade {
+  opacity: 1;
+}
+.big .title {
+  visibility: visible;
+  opacity: 1;
+}
+.big .view,
+.view:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mouse devices: the cursor pill (I4) replaces the in-card button; it stays for keyboard focus. */
+@media (hover: hover) and (pointer: fine) {
+  .big .view:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .looping .slide {
+    cursor: pointer;
+  }
+}
+
+/* ---------- controls (reduced motion / mobile) ---------- */
+.controls {
+  position: absolute;
+  right: var(--page-x);
+  top: -62px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.controlsHidden {
+  display: none;
+}
+.counter {
+  display: inline-flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+.progress {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.progressFill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-expo-out);
+}
+.arrowBtn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke);
+  -webkit-backdrop-filter: var(--glass-blur-small);
+  backdrop-filter: var(--glass-blur-small);
+}
+
+/* ---------- tablet ---------- */
+/* Tablet + mobile: the hero fits its content instead of filling the screen, so there's no empty band
+   between the intro and the cards (they still run to the hero's bottom edge). */
+@media (max-width: 1199px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+  }
+  .top {
+    padding-bottom: 56px;
+  }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+  .hero {
+    /* cards are a bit over half the width (enlarged ≈ 84%), capped by the screen height */
+    --sw: clamp(280px, min(56vw, calc(100svh - 420px)), 600px);
+  }
+  .top {
+    padding-top: 160px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .heading {
+    white-space: normal;
+  }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 767px) {
+  .hero {
+    --crop: 12px; /* the mobile cards' radius */
+    /* the card in view is the screen width minus the page margins; the next one peeks in */
+    --sw: calc(100vw - 2 * var(--page-x));
+    --gap: 12px;
+    padding-bottom: 0;
+    background: #000;
+  }
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 136px;
+    padding-bottom: 40px;
+  }
+  .heading {
+    white-space: normal;
+    font-size: 40px;
+    line-height: 1.025;
+  }
+  .br,
+  .headBr {
+    display: none;
+  }
+  .side {
+    display: block;
+    width: auto;
+    font: 400 16px/1.44 var(--font-body);
+    color: var(--color-text-muted);
+  }
+  .intro {
+    margin: 0;
+  }
+  .index {
+    display: none;
+  }
+  .slide {
+    width: calc(var(--sw) * 0.8);
+    height: calc(var(--sw) * 0.56);
+    border-radius: 12px;
+    transition: width 0.5s var(--ease-expo-out), height 0.5s var(--ease-expo-out), filter 0.5s ease;
+  }
+  .slide.big {
+    width: var(--sw);
+    height: calc(var(--sw) * 0.7);
+    border-radius: 12px;
+  }
+  .caption {
+    display: none;
+  }
+  .view {
+    opacity: 1;
+    pointer-events: auto;
+    right: 12px;
+    bottom: calc(var(--crop) + 12px);
+  }
+  .slide:not(.big) .view {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The counter / progress layer is hidden in the mobile Figma frame (465:37900) */
+  .controls {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .shade,
+  .progressFill {
+    transition-duration: 0.2s;
+  }
+}

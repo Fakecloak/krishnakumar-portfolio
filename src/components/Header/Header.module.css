@@ -1,0 +1,52 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  transition: opacity 0.3s ease, visibility 0.3s;
+  pointer-events: none;
+}
+.header > *,
+.inner > * {
+  pointer-events: auto;
+}
+.inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  margin: 0 auto;
+  pointer-events: none;
+  color: #fff;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+  color: inherit;
+}
+.clock {
+  margin-top: 22px;
+}
+@media (max-width: 1099px) {
+  .clock {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .logo {
+    margin-top: 20px;
+  }
+}
+
+/* hidden while a featured panel is open (panel frames show only the Book a call card) */
+:global(html.panel-open) .header {
+  opacity: 0;
+  visibility: hidden;
+}

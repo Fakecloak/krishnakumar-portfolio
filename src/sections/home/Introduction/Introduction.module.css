@@ -1,0 +1,135 @@
+.section {
+  position: relative;
+  background:
+    radial-gradient(648px 323px at 78% 25%, #e0e0e0, rgba(224, 224, 224, 0)),
+    radial-gradient(576px 277px at 22% 85%, rgba(229, 229, 229, 0.9), rgba(229, 229, 229, 0)),
+    var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 923px;
+}
+.image {
+  grid-column: 1;
+  align-self: end;
+  aspect-ratio: 720 / 420;
+  overflow: hidden;
+  margin: 0;
+}
+.img {
+  width: 100%;
+  height: 116%;
+  margin-top: -8%;
+  object-fit: cover;
+}
+.content {
+  grid-column: 2;
+  padding: 28px var(--page-x) 120px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  max-width: 640px;
+  margin-top: 98px;
+}
+/* First-line indent as an inline spacer: text-indent would be inherited by every SplitText line. */
+.indent {
+  display: inline-block;
+  width: 200px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 420px;
+}
+.mobileOnly {
+  display: none;
+}
+.experience h2 {
+  margin-bottom: 12px;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  padding: 12px 0;
+}
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.role > :first-child {
+  margin-top: 3px;
+}
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--color-line-hairline);
+}
+.lastLine {
+  position: relative;
+  height: 1px;
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+  .indent {
+    width: 80px;
+  }
+  .grid {
+    min-height: 0;
+  }
+}
+@media (max-width: 767px) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+    padding: 64px var(--page-x);
+    gap: 20px;
+    min-height: 0;
+  }
+  .content {
+    display: contents;
+  }
+  .content > :first-child {
+    order: 1;
+  }
+  .column {
+    display: contents;
+  }
+  .statement {
+    order: 2;
+    font-size: 28px;
+    line-height: 1.107;
+    letter-spacing: 0; /* mobile frame wraps at normal tracking (5 lines, 155 tall) */
+  }
+  .image {
+    order: 3;
+    aspect-ratio: 350 / 300;
+    border-radius: 12px;
+  }
+  .img {
+    height: 100%;
+    margin: 0;
+  }
+  .body {
+    order: 4;
+    gap: 20px;
+    max-width: none;
+  }
+  .mobileOnly {
+    display: block;
+  }
+  .indent {
+    display: none;
+  }
+}

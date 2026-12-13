@@ -1,0 +1,198 @@
+/* Menu Bar 138:2358 / Menu Panel 138:2359 */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-menu) - 1);
+  background: rgba(0, 0, 0, 0.5);
+  visibility: hidden;
+  opacity: 0;
+}
+.shell {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: var(--z-menu);
+  width: 320px;
+  /* 28px = half the bar's height: looks the same as a pill, but unlike 999px it can be animated, so the
+     panel doesn't turn into a giant oval for the first frame of closing */
+  border-radius: 28px;
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.shell.open {
+  top: 16px;
+  width: 360px;
+  border-radius: 32px 32px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+}
+.barButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  text-align: left;
+}
+.open .barButton {
+  padding-right: 0;
+}
+.closePill {
+  height: 40px;
+  margin-right: 8px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 24px 24px;
+}
+.label {
+  color: var(--color-text-muted);
+}
+.pages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mask {
+  overflow: hidden;
+}
+.link {
+  color: var(--color-text-primary);
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-line-input);
+}
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cta {
+  width: 100%;
+}
+
+.mobileButton,
+.sheet {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .shell,
+  .scrim {
+    display: none;
+  }
+  .mobileButton {
+    position: fixed;
+    top: 22px;
+    right: 20px;
+    z-index: calc(var(--z-menu) + 2);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--grey-800);
+    color: #fff;
+  }
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-menu) + 1);
+    display: block;
+    visibility: hidden;
+    background: #000;
+    color: #fff;
+    overflow-y: auto;
+  }
+  .sheetLogo {
+    position: absolute;
+    top: 20px;
+    left: var(--page-x);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .sheetInner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 120px 20px 32px;
+  }
+  .pagesBig {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0 32px;
+  }
+  .linkBig {
+    font: 400 40px/1.025 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .divider {
+    background: var(--grey-800);
+  }
+  .sheetInner .label:nth-of-type(2) {
+    margin-top: 24px;
+  }
+  .social {
+    margin: 12px 0 0;
+    gap: 8px;
+  }
+  .social a {
+    font-size: 16px;
+    line-height: 23px;
+  }
+  .cta {
+    margin-top: auto;
+  }
+  .sheetInner .divider + .label {
+    margin-top: 24px;
+  }
+  .social + .cta {
+    margin-top: auto;
+    padding-top: 0;
+  }
+}
+
+/* hidden while a featured panel is open */
+:global(html.panel-open) .shell,
+:global(html.panel-open) .mobileButton {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+/* the entry for the section in view is marked ("/ Introduction"); the other page links are muted */
+.muted {
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) ease;
+}
+.muted:hover,
+.muted:focus-visible {
+  color: var(--color-text-primary);
+}

@@ -1,0 +1,320 @@
+/* Featured work panel — Figma 446:21468 etc. Card x480 y144 w940 at 1440 (≈65%), 20px from the right. */
+.root {
+  /* 940 wide at 1440 (x480 → 1420), shrinking with the viewport, never under 600 */
+  --panel-w: clamp(600px, calc(100vw - 500px), 940px);
+  --panel-top: 144px;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  background: rgba(0, 0, 0, 0.45);
+  visibility: hidden;
+}
+.panel {
+  position: fixed;
+  top: var(--panel-top);
+  right: 20px;
+  bottom: 0;
+  z-index: 57;
+  width: var(--panel-w);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  will-change: transform;
+}
+.scroller {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* header: sticky, hairline after 8px of scroll (I9) */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-bg-page);
+  /* row at card y28 like the file's resting state (the scrolled frame uses 22) */
+  padding: 28px 32px 17px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+.headerScrolled {
+  border-bottom-color: var(--color-line-hairline);
+}
+.handle,
+.chip {
+  display: none;
+}
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.counter {
+  display: inline-flex;
+  justify-self: center;
+}
+.headerClose {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.headerClose:hover .closeText {
+  color: var(--color-text-muted);
+}
+.closeIcon {
+  display: none;
+}
+
+.content {
+  padding: 0 32px 32px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 62px 0 80px; /* category at card y122 */
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 820px;
+}
+.category {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-chip);
+}
+.desc {
+  max-width: 680px;
+  color: var(--color-text-muted);
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 8px;
+  padding: 0 16px 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+  transition: background-color var(--dur-fast) ease;
+}
+.liveArrow {
+  transition: transform var(--dur-fast) var(--ease-expo-out);
+}
+.live:hover {
+  background: #383838;
+}
+.live:hover .liveArrow {
+  transform: translateX(4px);
+}
+.facts {
+  margin: 0;
+}
+.fact {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  padding: 16px 0;
+  font: 400 16px/1.45 var(--font-body);
+  letter-spacing: -0.005em;
+}
+.fact dd {
+  margin: 0;
+}
+.factLink {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+.factLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--color-line-hairline);
+}
+.factEnd {
+  position: relative;
+  height: 1px;
+}
+.screens {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.screen {
+  margin: 0;
+  border-radius: 8.46px;
+  overflow: hidden;
+  background: var(--color-bg-chip); /* skeleton while loading (C11) */
+}
+.next {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line-hairline);
+  text-align: left;
+  color: var(--color-text-primary);
+}
+.nextRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nextTitle {
+  transition: opacity var(--dur-fast) ease;
+}
+.nextCircle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-bg-button);
+  color: var(--color-text-on-button);
+  transition: transform var(--dur-fast) var(--ease-expo-out);
+}
+.next:hover .nextCircle,
+.next:focus-visible .nextCircle {
+  transform: translateX(4px);
+}
+.next:hover .nextTitle {
+  opacity: 0.7;
+}
+.screenImg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .root {
+    --panel-w: calc(100vw - 112px);
+  }
+  .fact {
+    grid-template-columns: 160px 1fr;
+  }
+}
+
+/* ---------- mobile sheet (468:49260 …) ---------- */
+@media (max-width: 767px) {
+  .root {
+    --panel-top: 40px;
+  }
+  .scrim {
+    z-index: 94;
+    background: rgba(15, 15, 15, 0.85);
+  }
+  .panel {
+    z-index: 95;
+    left: 0;
+    right: 0;
+    width: auto;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+  }
+  .scroller {
+    scrollbar-width: none;
+  }
+  .header {
+    padding: 10px 20px 0;
+    touch-action: none;
+  }
+  .handle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: 2px;
+    background: var(--color-line-hairline);
+  }
+  .headerRow {
+    display: flex;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .counter {
+    display: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-chip);
+    font: 400 12px/1.35 var(--font-body);
+  }
+  .headerClose {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-bg-chip);
+  }
+  .closeText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .closeIcon {
+    display: block;
+  }
+  .content {
+    padding: 0 20px 32px;
+  }
+  .intro {
+    padding: 24px 0 24px;
+    gap: 24px;
+  }
+  .copy .category {
+    display: none;
+  }
+  .title {
+    font-size: 28px;
+    line-height: 1.107;
+  }
+  .desc {
+    /* the file's lines only fit 350 at 14px: 6 lines × 20 = 120 (468:49260) */
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: -2px;
+  }
+  .live {
+    margin-top: 2px; /* 18 below the description */
+  }
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 10px 0;
+  }
+  .fact dt {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .fact dd {
+    line-height: 20px; /* rows of 58 */
+  }
+  .screens {
+    gap: 10px;
+  }
+}

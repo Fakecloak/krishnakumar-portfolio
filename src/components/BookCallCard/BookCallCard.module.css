@@ -1,0 +1,160 @@
+.wrap {
+  position: fixed;
+  top: 52px;
+  transition: top 0.5s var(--ease-expo-out);
+  right: max(var(--page-x), calc((100vw - var(--content-max)) / 2 - var(--scrollbar-comp, 0px) / 2));
+  z-index: var(--z-book);
+  color: var(--color-text-primary);
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 294px;
+  height: 76px;
+  padding: 0 20px 0 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-glass-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-stroke), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  overflow: hidden;
+  position: relative;
+}
+.card::after {
+  /* hover: lift the surface 8% — currentColor, so it lightens the dark card and darkens the light one */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+  pointer-events: none;
+}
+.card:hover::after,
+.card:focus-visible::after {
+  opacity: 0.08;
+}
+.card {
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform var(--dur-fast) var(--ease-expo-out);
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+.monogram {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--color-text-muted);
+}
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 30%;
+}
+.text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00ff08;
+}
+.arrow {
+  position: relative;
+  z-index: 1;
+  transition: transform var(--dur-fast) var(--ease-expo-out);
+}
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  transform: translateX(4px);
+}
+.pill {
+  display: none;
+}
+
+/* Tablet + mobile: the 294px card would collide with the centred Menu Bar, so use the compact pill
+   (mobile design 465:36725). On tablet it sits where the Clock Strip is on desktop.
+   Below 1100px the card's left edge would come within 24px of the Menu Bar. */
+/* Desktop: at the very top the card sits under the Clock Strip (y52, as in the file); once the strip
+   has scrolled away it moves up to the Menu Bar's line (y22) so the two are top-aligned. */
+@media (min-width: 1100px) {
+  .raised {
+    top: 22px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .wrap {
+    top: 30px;
+  }
+  .card {
+    display: none;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px 0 6px;
+    border-radius: var(--radius-pill);
+    background: var(--grey-800);
+    color: #fff;
+    transition: background-color var(--dur-fast) ease;
+  }
+  .pill:hover {
+    background: var(--grey-700);
+  }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+}
+@media (max-width: 767px) {
+  .wrap {
+    top: 22px;
+    right: 68px;
+  }
+}
+
+/* Hidden while the menu is open (Figma "Homepage — Menu open"). */
+.wrap > * {
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+:global(html.menu-open) .wrap > * {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* the mobile/tablet pill would sit on top of a featured-work sheet */
+@media (max-width: 767px) {
+  :global(html.panel-open) .wrap > * {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* the mobile 404 top bar has only the logo and the menu button (467:39203) */
+@media (max-width: 767px) {
+  :global(html.page-404) .wrap {
+    display: none;
+  }
+}

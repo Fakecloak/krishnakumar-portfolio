@@ -1,0 +1,210 @@
+/*
+ * Design tokens — generated from Figma variables & styles (file vLDS3v5VhB6KCaXRAlJoLz).
+ * Collections: "portfolio v2 · color" (Light / Dark), "portfolio v2 · size" (Desktop / Tablet / Mobile),
+ * text styles "Portfolio V2/*", effect styles Glass / Glass Small.
+ * Switch colour mode on any subtree with data-theme="dark" | "light".
+ */
+
+:root {
+  /* primitives */
+  --white: #ffffff;
+  --grey-50: #f4f4f4;
+  --grey-100: #ebebeb;
+  --grey-200: #e3e3e3;
+  --grey-400: #a3a3a3;
+  --grey-500: #767676;
+  --grey-700: #3d3d3d;
+  --grey-800: #2a2a2a;
+  --grey-900: #1c1c1c;
+  --black: #000000;
+  --red-500: #e63329;
+
+  /* size · Desktop */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 80px;
+  --space-9: 160px;
+  --grid-columns: 12;
+  --grid-outer: 24px;
+  --grid-gutter: 24px;
+  --radius-chip: 6px;
+  --radius-card: 10px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  /* page layout: frames use a 58px side margin at 1440 (1324 content box) */
+  --page-x: clamp(20px, calc(3.619vw + 5.89px), 58px);
+  --content-max: 1324px;
+
+  /* effects */
+  --glass-blur: blur(12px);
+  --glass-blur-small: blur(7px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.12);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-accent-focus);
+
+  /* motion (CSS-side; GSAP timings live in src/lib/gsap.ts per the Motion board) */
+  --dur-fast: 0.25s;
+  --dur-base: 0.6s;
+  --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* type families */
+  --font-display: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* stacking */
+  --z-header: 50;
+  --z-book: 60;
+  --z-cursor: 70;
+  --z-menu: 80;
+  --z-panel: 90;
+  --z-zoom: 100;
+  --z-toast: 110;
+  --z-transition: 120;
+  --z-loader: 130;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --space-7: 40px;
+    --space-8: 64px;
+    --space-9: 120px;
+    --grid-columns: 8;
+    --grid-outer: 20px;
+    --grid-gutter: 20px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 48px;
+    --space-9: 80px;
+    --grid-columns: 4;
+    --grid-outer: 16px;
+    --grid-gutter: 16px;
+    --radius-panel: 20px;
+  }
+}
+
+/* colour · Light (default) */
+:root,
+[data-theme='light'] {
+  --color-bg-page: var(--white);
+  --color-bg-subtle: var(--grey-50);
+  --color-bg-chip: var(--grey-100);
+  --color-bg-card: var(--grey-700);
+  --color-bg-bar: var(--grey-900);
+  --color-bg-inverse: var(--black);
+  --color-bg-button: var(--black);
+  --color-text-primary: var(--black);
+  --color-text-muted: var(--grey-500);
+  --color-text-on-button: var(--white);
+  --color-line-hairline: var(--grey-200);
+  --color-line-input: var(--grey-400);
+  --color-line-strong: var(--black);
+  --color-accent-live: var(--red-500);
+  --color-accent-focus: var(--red-500);
+  --color-glass-surface: #ffffff8c;
+  --color-glass-stroke: #00000014;
+  --color-glass-highlight: #ffffffb2;
+  color-scheme: light;
+}
+
+/* colour · Dark */
+[data-theme='dark'] {
+  --color-bg-page: var(--black);
+  --color-bg-subtle: var(--grey-900);
+  --color-bg-chip: var(--grey-800);
+  --color-bg-card: var(--grey-700);
+  --color-bg-bar: var(--grey-900);
+  --color-bg-inverse: var(--white);
+  --color-bg-button: var(--white);
+  --color-text-primary: var(--white);
+  --color-text-muted: var(--grey-400);
+  --color-text-on-button: var(--black);
+  --color-line-hairline: var(--grey-800);
+  --color-line-input: var(--grey-500);
+  --color-line-strong: var(--white);
+  --color-glass-surface: #141414a3;
+  --color-glass-stroke: #ffffff29;
+  --color-glass-highlight: #ffffff14;
+  color-scheme: dark;
+}
+
+/*
+ * Text styles "Portfolio V2/*". Letter-spacing is a % of size in Figma → em here.
+ * Display sizes scale fluidly between the mobile (390) and desktop (1440) values from the style descriptions.
+ */
+.t-display-xxl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, calc(29.26px + 6.857vw), 128px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.t-display-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, calc(28.57px + 1.905vw), 56px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.t-display-l {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, calc(26.06px + 1.524vw), 48px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.t-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.t-title {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+.t-body-small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+.t-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+.t-caption {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.muted {
+  color: var(--color-text-muted);
+}
